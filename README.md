@@ -39,6 +39,17 @@ Webアプリケーション開発に関する用語を学びます。
 - [デザインパターン](./advanced/design-patterns.md) - MVC、Singleton、Factory
 - [テスト](./advanced/testing.md) - ユニットテスト、統合テスト、TDD
 
+### [7. AI・機械学習 (AI & Machine Learning)](./ai/)
+AI、生成AI、機械学習に関する用語を学びます。
+- [AI・生成AI基礎](./ai/ai-basics.md) - LLM、ChatGPT、プロンプト、RAGなど
+- [プロンプトエンジニアリング](./ai/prompt-engineering.md) - プロンプト設計、Few-shot、Chain of Thought
+- [機械学習基礎](./ai/ml-basics.md) - 教師あり学習、モデル、学習、推論
+
+### [8. エンジニアスラング・略語 (Slang & Acronyms)](./slang/)
+開発現場で使われるスラングや略語を学びます。
+- [開発スラング](./slang/dev-slang.md) - LGTM、WIP、技術的負債、ボイラープレートなど
+- [設計原則](./slang/principles.md) - DRY、KISS、YAGNI、SOLID原則
+
 ## 📖 使い方
 
 1. **初心者の方**: [基礎](./basics/)から順番に読んでいくことをおすすめします
@@ -51,6 +62,8 @@ Webアプリケーション開発に関する用語を学びます。
 - **実例付き**: コード例や具体例を豊富に掲載
 - **段階的学習**: 基礎から応用まで体系的に整理
 - **日本語メイン**: 日本語で理解しやすく、英語表記も併記
+- **最新トレンド**: AI/生成AI、プロンプトエンジニアリングなど最新技術もカバー
+- **実務重視**: 開発現場で使われるスラングや設計原則も網羅
 
 ## 🤝 貢献について
 
