@@ -1,1 +1,62 @@
-# dev-glossary
+# プログラミング用語集 (Dev Glossary)
+
+プログラミング初心者向けの学習教材として、メジャーな用語からちょっとニッチな用語まで、わかりやすく整理した用語集です。
+
+## 📚 目次
+
+### [1. 基礎 (Basics)](./basics/)
+プログラミングの基本概念と用語を学びます。
+- [プログラミング基礎](./basics/programming-fundamentals.md) - 変数、関数、ループなど
+- [データ型](./basics/data-types.md) - 数値、文字列、配列など
+- [制御構造](./basics/control-structures.md) - 条件分岐、繰り返し処理
+
+### [2. Web開発 (Web Development)](./web/)
+Webアプリケーション開発に関する用語を学びます。
+- [フロントエンド](./web/frontend.md) - HTML、CSS、JavaScriptなど
+- [バックエンド](./web/backend.md) - サーバー、API、フレームワークなど
+- [HTTP](./web/http.md) - HTTPプロトコル、リクエスト、レスポンス
+
+### [3. バージョン管理 (Version Control)](./version-control/)
+コードの変更履歴を管理するツールについて学びます。
+- [Git基礎](./version-control/git-basics.md) - リポジトリ、コミット、ブランチ
+- [Git応用](./version-control/git-advanced.md) - マージ、リベース、コンフリクト解決
+- [GitHub](./version-control/github.md) - プルリクエスト、イシュー、Actions
+
+### [4. データベース (Database)](./database/)
+データの保存と管理に関する用語を学びます。
+- [データベース基礎](./database/database-basics.md) - RDB、NoSQL、正規化
+- [SQL](./database/sql.md) - クエリ、テーブル、インデックス
+
+### [5. 開発ツール (Tools)](./tools/)
+開発効率を上げるツールについて学びます。
+- [エディタ/IDE](./tools/editors.md) - VSCode、Vim、統合開発環境
+- [ターミナル/シェル](./tools/terminal.md) - コマンドライン、bash、zsh
+- [パッケージマネージャー](./tools/package-managers.md) - npm、pip、cargo
+
+### [6. 応用 (Advanced)](./advanced/)
+より高度なプログラミング概念を学びます。
+- [アルゴリズム](./advanced/algorithms.md) - ソート、探索、計算量
+- [デザインパターン](./advanced/design-patterns.md) - MVC、Singleton、Factory
+- [テスト](./advanced/testing.md) - ユニットテスト、統合テスト、TDD
+
+## 📖 使い方
+
+1. **初心者の方**: [基礎](./basics/)から順番に読んでいくことをおすすめします
+2. **特定の分野を学びたい方**: 上の目次から興味のある分野を選んで読んでください
+3. **辞書として使いたい方**: 各ファイル内で用語を検索して参照してください
+
+## 🎯 この用語集の特徴
+
+- **初心者向け**: 専門用語をできるだけわかりやすく説明
+- **実例付き**: コード例や具体例を豊富に掲載
+- **段階的学習**: 基礎から応用まで体系的に整理
+- **日本語メイン**: 日本語で理解しやすく、英語表記も併記
+
+## 🤝 貢献について
+
+この用語集は学習教材として継続的に改善していきます。
+誤りを見つけた場合や、追加してほしい用語がある場合は、お気軽にご提案ください。
+
+## 📝 ライセンス
+
+学習目的での自由な利用を歓迎します。
