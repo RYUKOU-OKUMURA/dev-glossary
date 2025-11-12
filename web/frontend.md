@@ -558,3 +558,430 @@ debugger;  // ここで一時停止
 ```
 
 **開き方**: `F12` or `Ctrl+Shift+I` (Mac: `Cmd+Option+I`)
+
+---
+
+## TypeScript
+
+**説明**: JavaScriptに型システムを追加した言語。型安全性と開発者体験を向上。
+
+**英語**: TypeScript
+
+**なぜTypeScript？**
+- コンパイル時にエラーを検出
+- IDEの補完が強力
+- リファクタリングが安全
+- ドキュメントとしても機能
+
+**例**:
+```typescript
+// 型の定義
+interface User {
+  id: number;
+  name: string;
+  email: string;
+  age?: number;  // オプショナル
+}
+
+// 関数の型定義
+function getUser(id: number): Promise<User> {
+  return fetch(`/api/users/${id}`)
+    .then(res => res.json());
+}
+
+// 型推論
+const user = { id: 1, name: 'John' };  // User型と推論される
+
+// ジェネリクス
+function identity<T>(value: T): T {
+  return value;
+}
+
+const num = identity<number>(42);
+const str = identity<string>("hello");
+
+// ユニオン型
+type Status = 'pending' | 'success' | 'error';
+
+function handleStatus(status: Status) {
+  switch (status) {
+    case 'pending':
+      return 'Loading...';
+    case 'success':
+      return 'Done!';
+    case 'error':
+      return 'Error occurred';
+  }
+}
+
+// 型ガード
+function isUser(obj: any): obj is User {
+  return obj && typeof obj.id === 'number' && typeof obj.name === 'string';
+}
+
+// インターセクション型
+type Admin = User & {
+  permissions: string[];
+};
+
+// Utility Types
+type PartialUser = Partial<User>;       // すべてのプロパティがオプショナル
+type ReadonlyUser = Readonly<User>;     // すべてのプロパティが読み取り専用
+type UserName = Pick<User, 'name'>;     // 特定のプロパティのみ
+type UserWithoutId = Omit<User, 'id'>;  // 特定のプロパティを除外
+```
+
+**tsconfig.json**:
+```json
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "module": "ESNext",
+    "lib": ["ES2020", "DOM"],
+    "jsx": "react-jsx",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "moduleResolution": "node",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "noEmit": true
+  },
+  "include": ["src"],
+  "exclude": ["node_modules"]
+}
+```
+
+**Reactとの組み合わせ**:
+```typescript
+// Propsの型定義
+interface ButtonProps {
+  text: string;
+  onClick: () => void;
+  disabled?: boolean;
+  variant?: 'primary' | 'secondary';
+}
+
+function Button({ text, onClick, disabled = false, variant = 'primary' }: ButtonProps) {
+  return (
+    <button
+      className={`btn btn-${variant}`}
+      onClick={onClick}
+      disabled={disabled}
+    >
+      {text}
+    </button>
+  );
+}
+
+// Stateの型定義
+function UserList() {
+  const [users, setUsers] = React.useState<User[]>([]);
+  const [loading, setLoading] = React.useState<boolean>(false);
+  const [error, setError] = React.useState<Error | null>(null);
+
+  // ...
+}
+
+// イベントハンドラの型
+const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  console.log(e.target.value);
+};
+
+const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  e.preventDefault();
+  // ...
+};
+```
+
+---
+
+## 状態管理 (State Management)
+
+**説明**: アプリケーション全体で使うデータ（状態）を管理する仕組み。
+
+**英語**: State Management
+
+### ローカル状態 vs グローバル状態
+
+```typescript
+// ローカル状態: コンポーネント内のみで使う
+function Counter() {
+  const [count, setCount] = React.useState(0);
+  return <div>{count}</div>;
+}
+
+// グローバル状態: アプリ全体で共有
+// - ユーザー情報
+// - 認証状態
+// - テーマ設定（ダークモード等）
+// - ショッピングカート
+```
+
+---
+
+### Context API
+
+**説明**: Reactの組み込み機能。コンポーネントツリー全体でデータを共有
+
+**例**:
+```typescript
+import React, { createContext, useContext, useState } from 'react';
+
+// Contextの作成
+interface ThemeContextType {
+  theme: 'light' | 'dark';
+  toggleTheme: () => void;
+}
+
+const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
+
+// Providerコンポーネント
+export function ThemeProvider({ children }: { children: React.ReactNode }) {
+  const [theme, setTheme] = useState<'light' | 'dark'>('light');
+
+  const toggleTheme = () => {
+    setTheme(prev => prev === 'light' ? 'dark' : 'light');
+  };
+
+  return (
+    <ThemeContext.Provider value={{ theme, toggleTheme }}>
+      {children}
+    </ThemeContext.Provider>
+  );
+}
+
+// カスタムフック
+export function useTheme() {
+  const context = useContext(ThemeContext);
+  if (!context) {
+    throw new Error('useTheme must be used within ThemeProvider');
+  }
+  return context;
+}
+
+// 使用例
+function App() {
+  return (
+    <ThemeProvider>
+      <Header />
+      <Content />
+    </ThemeProvider>
+  );
+}
+
+function Header() {
+  const { theme, toggleTheme } = useTheme();
+
+  return (
+    <header className={theme}>
+      <button onClick={toggleTheme}>
+        Switch to {theme === 'light' ? 'dark' : 'light'} mode
+      </button>
+    </header>
+  );
+}
+```
+
+---
+
+### Redux
+
+**説明**: 最も人気のある状態管理ライブラリ。予測可能な状態管理を提供
+
+**英語**: Redux
+
+**主な概念**:
+- **Store**: アプリ全体の状態を保存
+- **Action**: 状態を変更するイベント
+- **Reducer**: Actionを受けて新しい状態を返す純粋関数
+- **Dispatch**: Actionを発行する
+
+**例**:
+```typescript
+// Redux Toolkit を使った例
+import { createSlice, configureStore, PayloadAction } from '@reduxjs/toolkit';
+
+// スライスの定義
+interface User {
+  id: number;
+  name: string;
+}
+
+interface UserState {
+  users: User[];
+  loading: boolean;
+}
+
+const initialState: UserState = {
+  users: [],
+  loading: false
+};
+
+const userSlice = createSlice({
+  name: 'users',
+  initialState,
+  reducers: {
+    setUsers(state, action: PayloadAction<User[]>) {
+      state.users = action.payload;
+    },
+    addUser(state, action: PayloadAction<User>) {
+      state.users.push(action.payload);
+    },
+    removeUser(state, action: PayloadAction<number>) {
+      state.users = state.users.filter(user => user.id !== action.payload);
+    },
+    setLoading(state, action: PayloadAction<boolean>) {
+      state.loading = action.payload;
+    }
+  }
+});
+
+export const { setUsers, addUser, removeUser, setLoading } = userSlice.actions;
+
+// ストアの作成
+const store = configureStore({
+  reducer: {
+    users: userSlice.reducer
+  }
+});
+
+export type RootState = ReturnType<typeof store.getState>;
+export type AppDispatch = typeof store.dispatch;
+
+// カスタムフック
+import { useDispatch, useSelector, TypedUseSelectorHook } from 'react-redux';
+
+export const useAppDispatch = () => useDispatch<AppDispatch>();
+export const useAppSelector: TypedUseSelectorHook<RootState> = useSelector;
+
+// コンポーネントで使用
+function UserList() {
+  const dispatch = useAppDispatch();
+  const users = useAppSelector(state => state.users.users);
+  const loading = useAppSelector(state => state.users.loading);
+
+  React.useEffect(() => {
+    dispatch(setLoading(true));
+    fetch('/api/users')
+      .then(res => res.json())
+      .then(data => {
+        dispatch(setUsers(data));
+        dispatch(setLoading(false));
+      });
+  }, [dispatch]);
+
+  if (loading) return <div>Loading...</div>;
+
+  return (
+    <ul>
+      {users.map(user => (
+        <li key={user.id}>
+          {user.name}
+          <button onClick={() => dispatch(removeUser(user.id))}>
+            削除
+          </button>
+        </li>
+      ))}
+    </ul>
+  );
+}
+```
+
+---
+
+### Zustand
+
+**説明**: 軽量でシンプルな状態管理ライブラリ。Reduxより簡単
+
+**英語**: Zustand
+
+**例**:
+```typescript
+import create from 'zustand';
+
+interface BearStore {
+  bears: number;
+  increase: () => void;
+  decrease: () => void;
+  reset: () => void;
+}
+
+const useBearStore = create<BearStore>((set) => ({
+  bears: 0,
+  increase: () => set((state) => ({ bears: state.bears + 1 })),
+  decrease: () => set((state) => ({ bears: state.bears - 1 })),
+  reset: () => set({ bears: 0 })
+}));
+
+// 使用例
+function BearCounter() {
+  const bears = useBearStore(state => state.bears);
+  const increase = useBearStore(state => state.increase);
+
+  return (
+    <div>
+      <p>Bears: {bears}</p>
+      <button onClick={increase}>Add Bear</button>
+    </div>
+  );
+}
+```
+
+---
+
+### Recoil
+
+**説明**: Facebookが開発した状態管理ライブラリ。Reactに特化
+
+**英語**: Recoil
+
+**例**:
+```typescript
+import { atom, selector, useRecoilState, useRecoilValue } from 'recoil';
+
+// Atomの定義（状態）
+const textState = atom<string>({
+  key: 'textState',
+  default: ''
+});
+
+// Selectorの定義（派生状態）
+const charCountState = selector({
+  key: 'charCountState',
+  get: ({ get }) => {
+    const text = get(textState);
+    return text.length;
+  }
+});
+
+// 使用例
+function TextInput() {
+  const [text, setText] = useRecoilState(textState);
+
+  return (
+    <input
+      type="text"
+      value={text}
+      onChange={(e) => setText(e.target.value)}
+    />
+  );
+}
+
+function CharCount() {
+  const count = useRecoilValue(charCountState);
+  return <div>Character Count: {count}</div>;
+}
+```
+
+---
+
+### 状態管理ライブラリの選び方
+
+| ライブラリ | 学習コスト | ボイラープレート | 使いどころ |
+|-----------|----------|--------------|----------|
+| **Context API** | 低 | 少 | 小〜中規模、シンプルな状態 |
+| **Redux** | 高 | 多 | 大規模、複雑な状態 |
+| **Zustand** | 低 | 少 | 中規模、シンプルに使いたい |
+| **Recoil** | 中 | 中 | 細かい状態管理、派生状態が多い |
