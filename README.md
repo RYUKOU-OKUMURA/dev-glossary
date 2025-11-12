@@ -12,9 +12,10 @@
 
 ### [2. Web開発 (Web Development)](./web/)
 Webアプリケーション開発に関する用語を学びます。
-- [フロントエンド](./web/frontend.md) - HTML、CSS、JavaScriptなど
+- [フロントエンド](./web/frontend.md) - HTML、CSS、JavaScript、TypeScript、状態管理など
 - [バックエンド](./web/backend.md) - サーバー、API、フレームワークなど
 - [HTTP](./web/http.md) - HTTPプロトコル、リクエスト、レスポンス
+- [API設計・通信](./web/api.md) - REST、GraphQL、gRPC、WebSocketなど
 
 ### [3. バージョン管理 (Version Control)](./version-control/)
 コードの変更履歴を管理するツールについて学びます。
@@ -38,6 +39,8 @@ Webアプリケーション開発に関する用語を学びます。
 - [アルゴリズム](./advanced/algorithms.md) - ソート、探索、計算量
 - [デザインパターン](./advanced/design-patterns.md) - MVC、Singleton、Factory
 - [テスト](./advanced/testing.md) - ユニットテスト、統合テスト、TDD
+- [非同期処理](./advanced/async.md) - Promise、async/await、イベントループ
+- [パフォーマンス最適化](./advanced/performance.md) - フロントエンド・バックエンド最適化
 
 ### [7. AI・機械学習 (AI & Machine Learning)](./ai/)
 AI、生成AI、機械学習に関する用語を学びます。
@@ -45,7 +48,18 @@ AI、生成AI、機械学習に関する用語を学びます。
 - [プロンプトエンジニアリング](./ai/prompt-engineering.md) - プロンプト設計、Few-shot、Chain of Thought
 - [機械学習基礎](./ai/ml-basics.md) - 教師あり学習、モデル、学習、推論
 
-### [8. エンジニアスラング・略語 (Slang & Acronyms)](./slang/)
+### [8. インフラ・DevOps (Infrastructure & DevOps)](./infrastructure/)
+現代の開発に必須のインフラとDevOpsの知識を学びます。
+- [Docker](./infrastructure/docker.md) - コンテナ、イメージ、docker-compose
+- [CI/CD](./infrastructure/cicd.md) - GitHub Actions、デプロイパイプライン
+- [クラウド](./infrastructure/cloud.md) - AWS、GCP、Azure、Kubernetes、サーバーレス
+
+### [9. セキュリティ (Security)](./security/)
+安全なアプリケーション開発のために必須のセキュリティ知識を学びます。
+- [認証・認可](./security/auth.md) - JWT、OAuth、セッション管理、パスワードハッシュ化
+- [脆弱性](./security/vulnerabilities.md) - XSS、SQL Injection、CSRF、SSRF
+
+### [10. エンジニアスラング・略語 (Slang & Acronyms)](./slang/)
 開発現場で使われるスラングや略語を学びます。
 - [開発スラング](./slang/dev-slang.md) - LGTM、WIP、技術的負債、ボイラープレートなど
 - [設計原則](./slang/principles.md) - DRY、KISS、YAGNI、SOLID原則

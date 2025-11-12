@@ -10,6 +10,8 @@ Webアプリケーション開発に関する用語を学びます。
 - HTML, CSS, JavaScript
 - DOM操作
 - フレームワーク・ライブラリ
+- TypeScript
+- 状態管理（Redux、Zustand等）
 - レスポンシブデザイン
 
 ### [バックエンド](./backend.md)
@@ -25,6 +27,14 @@ Webの通信プロトコル
 - メソッド（GET, POST, etc.）
 - ステータスコード
 - ヘッダー
+
+### [API設計・通信](./api.md)
+アプリケーション間のデータ通信
+- REST API
+- GraphQL
+- gRPC
+- WebSocket
+- API仕様（OpenAPI/Swagger）
 
 ## 🌐 Web開発の全体像
 
